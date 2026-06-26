@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vash.AI - Spiritual Intelligence for the Modern Era</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Sora:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: rgba(192, 193, 255, 0.4);
+            box-shadow: 0 0 20px rgba(192, 193, 255, 0.15), inset 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%), rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(192, 193, 255, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(192, 193, 255, 0.15);
+            transform: translateY(-4px) scale(1.02);
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(192, 193, 255, 0.3);
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #494bd6 0%, #8083ff 100%);
+            box-shadow: 0 0 15px rgba(128, 131, 255, 0);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 0 25px rgba(128, 131, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed-1 {
+            animation: float 7s ease-in-out infinite 1s;
+        }
+        .animate-float-delayed-2 {
+            animation: float 8s ease-in-out infinite 2s;
+        }
+        .app-tab.active {
+            background: linear-gradient(90deg, #494bd6 0%, #8083ff 100%);
+            color: #fff;
+        }
+        .result-stat {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 10px 16px;
+            text-align: center;
+            min-width: 90px;
+        }
+        .result-stat .num { font-family:'JetBrains Mono',monospace; color:#c0c1ff; font-size:1.3rem; display:block; }
+        .result-stat .lbl { font-size:0.68rem; color:#c7c4d7; text-transform:uppercase; letter-spacing:0.06em; }
+        .tag-chip {
+            background: rgba(192,193,255,0.12);
+            color: #c0c1ff;
+            border: 1px solid rgba(192,193,255,0.3);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.78rem;
+            display:inline-block;
+        }
+        .opt-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #c7c4d7;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            transition: all .15s;
+        }
+        .opt-btn.selected {
+            background: linear-gradient(90deg, #494bd6 0%, #8083ff 100%);
+            color: #fff;
+            border-color: transparent;
+            font-weight: 600;
+        }
+        @keyframes resultFade { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+        .result-anim { animation: resultFade 0.4s ease; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#8083ff",
+                      "on-secondary-fixed-variant": "#4a3d7c",
+                      "on-primary-fixed": "#07006c",
+                      "tertiary-fixed": "#f9e287",
+                      "surface-bright": "#31394d",
+                      "secondary": "#ccbeff",
+                      "on-background": "#dae2fd",
+                      "surface-container-low": "#131b2e",
+                      "tertiary": "#dcc66e",
+                      "inverse-on-surface": "#283044",
+                      "primary": "#c0c1ff",
+                      "surface-variant": "#2d3449",
+                      "on-surface": "#dae2fd",
+                      "tertiary-container": "#bfab56",
+                      "secondary-container": "#4a3d7c",
+                      "on-error": "#690005",
+                      "on-secondary": "#332664",
+                      "on-secondary-container": "#baabf3",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-tint": "#c0c1ff",
+                      "on-primary-container": "#0d0096",
+                      "on-secondary-fixed": "#1e0e4e",
+                      "surface-dim": "#0b1326",
+                      "outline-variant": "#464554",
+                      "surface-container-high": "#222a3d",
+                      "surface-container": "#171f33",
+                      "secondary-fixed": "#e7deff",
+                      "surface": "#0b1326",
+                      "error-container": "#93000a",
+                      "outline": "#908fa0",
+                      "secondary-fixed-dim": "#ccbeff",
+                      "on-tertiary-fixed": "#221b00",
+                      "tertiary-fixed-dim": "#dcc66e",
+                      "inverse-surface": "#dae2fd",
+                      "background": "#0b1326",
+                      "inverse-primary": "#494bd6",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "on-tertiary-fixed-variant": "#534600",
+                      "surface-container-lowest": "#060e20",
+                      "primary-fixed": "#e1e0ff",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-tertiary": "#3a3000",
+                      "error": "#ffb4ab",
+                      "on-tertiary-container": "#4b3f00",
+                      "surface-container-highest": "#2d3449",
+                      "on-primary": "#1000a9",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "container-max": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Sora"],
+                      "display": ["Sora"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Sora"],
+                      "label-caps": ["JetBrains Mono"],
+                      "headline-lg": ["Sora"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden min-h-screen relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- WebGL Background -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-40 mix-blend-screen">
+
+</div>
+<!-- Background Noise Overlay -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm transition-all duration-300" id="mainNav">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<a class="flex items-center gap-3 active:scale-95 transition-transform" href="#">
+<img alt="Vash.AI Logo" class="h-10 w-10 object-contain animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pew8CJ46xQE85eLkkKW0MhS5p0W2qsyNd5XzZjpFnbBU1J42l1r-6waN9FVZ5BW4ck3vnfiHZx-4FzGdGQ5b3t-YAEl7Gz0O2T0anDxOLRdejx1XUw5CIHnT6bopXH9B2I9ZDqJKTrYQdlagBNgGk_GlBbM-yt9ha5UUWXaDh4gQUnCTiglcWSLIJMwXmDdK4yQXHeBhi8A71ae0HCLCp3wVn4pC-Ss5sALlYg98ZBVizfpR1iPDQbVZb_SgZVC3FO41tF_kLH0"/>
+<span class="font-display text-headline-md tracking-tighter text-primary hidden sm:inline-block">Vash.AI</span>
+</a>
+<div class="hidden md:flex space-x-8">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary-fixed transition-all duration-300 active:scale-95 hover:scale-105" href="#home">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95 hover:scale-105" href="#features">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95 hover:scale-105" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95 hover:scale-105" href="#app">Try the App</a>
+</div>
+<div class="hidden md:flex items-center space-x-4">
+<button class="btn-gradient font-body-md text-body-md text-on-primary transition-all duration-300 active:scale-95 px-6 py-2 rounded-full font-medium" onclick="goToApp('astrology')">Get Started</button>
+</div>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-primary p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="relative z-10 pt-20">
+<!-- Hero Section -->
+<section class="min-h-[921px] flex flex-col justify-center items-center text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative pt-20 pb-32" id="home">
+<!-- Decorative Orb -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-inverse-primary/20 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>
+<div class="inline-flex items-center space-x-2 bg-surface-container/50 border border-white/10 rounded-full px-4 py-1.5 mb-8 fade-in-up backdrop-blur-md hover:border-primary/50 transition-colors cursor-default">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#dcc66e] animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest">Spiritual Intelligence v2.0</span>
+</div>
+<h1 class="font-display text-headline-lg-mobile md:text-display text-on-surface mb-6 max-w-4xl glow-text fade-in-up" style="transition-delay: 100ms;">
+                Discover Your Spiritual Path with AI
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12 fade-in-up" style="transition-delay: 200ms;">
+                Unlock the secrets of the cosmos. Vash.AI combines ancient wisdom with cutting-edge artificial intelligence to provide deep, personalized guidance through Astrology, Numerology, and Palmistry.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 fade-in-up w-full sm:w-auto" style="transition-delay: 300ms;">
+<button class="btn-gradient text-white font-body-md text-body-md font-medium px-8 py-4 rounded-full flex items-center justify-center space-x-2 w-full sm:w-auto active:scale-95" onclick="goToApp('astrology')">
+<span>Get Started Free</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<a href="#features" class="glass-panel text-on-surface font-body-md text-body-md font-medium px-8 py-4 rounded-full flex items-center justify-center transition-all w-full sm:w-auto active:scale-95 hover:scale-105">
+                    Explore Features
+                </a>
+</div>
+</section>
+<!-- Features Section (Bento Grid) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative" id="features">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4 glow-text">Mystic Technologies</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Explore the tools designed to decode your spiritual blueprint.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Astrolgy Card (Large) -->
+<div class="glass-card rounded-2xl p-8 md:col-span-8 flex flex-col md:flex-row items-center gap-8 fade-in-up group overflow-hidden relative active:scale-[0.98] animate-float cursor-pointer" onclick="goToApp('astrology')">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex-1 z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_15px_rgba(192,193,255,0.4)]">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-primary transition-colors duration-300">Astrology Reports</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Deep dive into your natal chart. Our AI analyzes planetary alignments to offer insights into your personality, career, and relationships.</p>
+<a class="inline-flex items-center text-primary font-medium hover:text-primary-fixed transition-colors group/link" href="#app" onclick="event.stopPropagation();">
+                            Learn more <span class="material-symbols-outlined ml-1 text-sm transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1">arrow_outward</span>
+</a>
+</div>
+<div class="w-full md:w-1/2 aspect-square md:aspect-auto h-full min-h-[200px] rounded-xl overflow-hidden relative border border-white/5 z-10 group-hover:border-primary/30 transition-colors duration-500">
+<div class="bg-cover bg-center w-full h-full absolute inset-0 opacity-80 mix-blend-screen group-hover:scale-105 transition-transform duration-700" data-alt="A highly detailed abstract digital rendering of an astrological natal chart glowing in deep space. Rendered in a modern dark-mode aesthetic with ethereal cyan and indigo light lines connecting planetary nodes. High contrast, atmospheric depth, premium mystic tech vibe." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtA__9BtI4P8U1wO5Dza-nN6Fj2qn6M9WhrW2k42FxDF6jaasEzNYQN35QV57rI85-Raw3tKFPXaM0uiK05mK0ZMs4NlIvnK2dwSpkcNJKsT-T3Z-iy5v4tRBe0CYmeRjCkbcH2ALnBdEEJ9uCBE1L9cPUQr72foD3OBoAhBWtBjZPdmkN5ZUxRNm-ks2SsydOR8ICcZOa0KPNGhgWl1jElhcLdksSrC-Hqu9R01oG1ltf8Ps0z-yarc5Q7zmhpFhP1WhmYwhjipU')"></div>
+</div>
+</div>
+<!-- Numerology Card (Small) -->
+<div class="glass-card rounded-2xl p-8 md:col-span-4 fade-in-up relative group overflow-hidden active:scale-[0.98] animate-float-delayed-1 cursor-pointer" style="transition-delay: 100ms;" onclick="goToApp('numerology')">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="z-10 relative">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center mb-6 text-tertiary group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_15px_rgba(220,198,110,0.4)]">
+<span class="material-symbols-outlined text-2xl">123</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-tertiary transition-colors duration-300">Numerology Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Discover the vibrational resonance of your name and birthdate.</p>
+</div>
+</div>
+<!-- Palmistry Card (Small) -->
+<div class="glass-card rounded-2xl p-8 md:col-span-5 fade-in-up relative group overflow-hidden active:scale-[0.98] animate-float-delayed-2 cursor-pointer" style="transition-delay: 200ms;" onclick="goToApp('palmistry')">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="z-10 relative">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_15px_rgba(204,190,255,0.4)]">
+<span class="material-symbols-outlined text-2xl">pan_tool</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-secondary transition-colors duration-300">Palmistry Reading</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Upload a photo of your palm for instant, AI-driven line analysis.</p>
+</div>
+</div>
+<!-- AI Assistant Card (Medium) -->
+<div class="glass-card rounded-2xl p-8 md:col-span-7 fade-in-up relative group overflow-hidden active:scale-[0.98] animate-float cursor-pointer" style="transition-delay: 300ms;" onclick="goToApp('guidance')">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex flex-col sm:flex-row gap-6 z-10 relative h-full">
+<div class="flex-1">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_15px_rgba(192,193,255,0.4)]">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-primary transition-colors duration-300">AI Spiritual Assistant</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">24/7 conversational guidance. Ask questions about your daily horoscope or seek deeper existential clarity.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- App Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative" id="app">
+<div class="text-center mb-12 fade-in-up">
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest mb-4 block">Free · No Sign-up</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4 glow-text">Your Reading, Right Now</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Pick a tool below. Every reading is calculated instantly using real astrological, numerological and palmistry frameworks.</p>
+</div>
+
+<!-- Tool Tabs -->
+<div class="flex justify-center mb-10 fade-in-up">
+<div class="glass-panel rounded-full p-1.5 flex gap-1 flex-wrap justify-center" id="appTabs">
+<button class="app-tab px-5 py-2.5 rounded-full font-body-md text-body-md font-medium transition-all duration-300 text-on-surface" data-tool="astrology">Astrology</button>
+<button class="app-tab px-5 py-2.5 rounded-full font-body-md text-body-md font-medium transition-all duration-300 text-on-surface-variant" data-tool="numerology">Numerology</button>
+<button class="app-tab px-5 py-2.5 rounded-full font-body-md text-body-md font-medium transition-all duration-300 text-on-surface-variant" data-tool="palmistry">Palmistry</button>
+<button class="app-tab px-5 py-2.5 rounded-full font-body-md text-body-md font-medium transition-all duration-300 text-on-surface-variant" data-tool="guidance">AI Guidance</button>
+</div>
+</div>
+
+<!-- ASTROLOGY TOOL -->
+<div class="app-panel grid grid-cols-1 md:grid-cols-2 gap-gutter fade-in-up" id="panel-astrology">
+<div class="glass-card rounded-2xl p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Astrology Reading</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Enter your birth details for your sun sign, element and a personalized reading.</p>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Your name</label>
+<input type="text" id="astroName" placeholder="e.g. Aisha Khan" class="w-full mb-4 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Date of birth</label>
+<input type="date" id="astroDate" class="w-full mb-4 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Time of birth <span class="opacity-60">(optional)</span></label>
+<input type="time" id="astroTime" class="w-full mb-4 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Place of birth <span class="opacity-60">(optional)</span></label>
+<input type="text" id="astroPlace" placeholder="e.g. Meerut, India" class="w-full mb-6 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<button class="btn-gradient text-white font-body-md text-body-md font-medium px-8 py-3 rounded-full w-full active:scale-95" id="astroSubmit">Reveal My Chart</button>
+</div>
+<div id="astroResult">
+<div class="glass-card rounded-2xl p-8 h-full min-h-[300px] flex items-center justify-center text-center text-on-surface-variant font-body-md">
+Your reading will appear here.
+</div>
+</div>
+</div>
+
+<!-- NUMEROLOGY TOOL -->
+<div class="app-panel grid grid-cols-1 md:grid-cols-2 gap-gutter fade-in-up hidden" id="panel-numerology">
+<div class="glass-card rounded-2xl p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Numerology Reading</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Classical Pythagorean numerology, calculated from your name and birth date.</p>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Full name <span class="opacity-60">(as on birth certificate, if known)</span></label>
+<input type="text" id="numName" placeholder="e.g. Rohan Sharma" class="w-full mb-4 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Date of birth</label>
+<input type="date" id="numDate" class="w-full mb-6 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<button class="btn-gradient text-white font-body-md text-body-md font-medium px-8 py-3 rounded-full w-full active:scale-95" id="numSubmit">Calculate My Numbers</button>
+</div>
+<div id="numResult">
+<div class="glass-card rounded-2xl p-8 h-full min-h-[300px] flex items-center justify-center text-center text-on-surface-variant font-body-md">
+Your numbers will appear here.
+</div>
+</div>
+</div>
+
+<!-- PALMISTRY TOOL -->
+<div class="app-panel grid grid-cols-1 md:grid-cols-2 gap-gutter fade-in-up hidden" id="panel-palmistry">
+<div class="glass-card rounded-2xl p-8" id="palmForm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Palmistry Reading</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A guided self-assessment based on classical palmistry — answer a few questions while looking at your dominant hand.</p>
+<div class="bg-tertiary/10 border border-tertiary/30 rounded-xl px-4 py-3 mb-6 text-sm text-on-surface font-body-md"><strong class="text-tertiary">Honest note:</strong> this reads your answers, not a photo — true image-based palm analysis isn't available for free here.</div>
+<div id="palmQuestions"></div>
+</div>
+<div id="palmResult">
+<div class="glass-card rounded-2xl p-8 h-full min-h-[300px] flex items-center justify-center text-center text-on-surface-variant font-body-md">
+Answer the questions to reveal your reading.
+</div>
+</div>
+</div>
+
+<!-- GUIDANCE TOOL -->
+<div class="app-panel fade-in-up hidden" id="panel-guidance">
+<div class="glass-card rounded-2xl p-8 max-w-3xl mx-auto">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">AI Guidance Chat</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">A reflective guide blending astrology, numerology and everyday wisdom. Not a substitute for professional advice.</p>
+<div class="bg-surface-container-low rounded-xl p-4 h-[360px] overflow-y-auto flex flex-col gap-3 mb-4" id="chatWindow">
+<div class="chat-msg-bot max-w-[80%] px-4 py-3 rounded-2xl bg-surface-container-high border border-white/5 text-on-surface text-sm font-body-md self-start">Hello — I'm your guide. Ask me about love, career, timing, or just how your week looks.</div>
+</div>
+<div class="flex gap-2 flex-wrap mb-4" id="chatChips">
+<button class="px-4 py-2 rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant text-sm hover:text-primary hover:border-primary/40 transition-colors" data-q="What does this week hold for me?">This week's energy</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant text-sm hover:text-primary hover:border-primary/40 transition-colors" data-q="Should I take a risk in my career right now?">Career risk?</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant text-sm hover:text-primary hover:border-primary/40 transition-colors" data-q="What do I need to hear about love right now?">Love guidance</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant text-sm hover:text-primary hover:border-primary/40 transition-colors" data-q="I feel stuck. What should I focus on?">Feeling stuck</button>
+</div>
+<div class="flex gap-3">
+<input type="text" id="chatInput" placeholder="Type your question..." class="flex-1 px-4 py-3 rounded-xl bg-surface-container border border-white/10 text-on-surface focus:outline-none focus:border-primary/50 transition-colors">
+<button class="btn-gradient text-white font-body-md text-body-md font-medium px-6 py-3 rounded-full active:scale-95" id="chatSend">Ask</button>
+</div>
+</div>
+</div>
+</section>
+<!-- About / Vision Section -->
+<section class="py-24 relative overflow-hidden" id="about">
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-0"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="fade-in-up">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest mb-4 block">Our Vision</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Ancient Wisdom,<br/>Modern Execution.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        For centuries, the esoteric arts were locked behind complex texts and generational knowledge. Vash.AI was founded on the belief that spiritual intelligence should be accessible to everyone navigating the modern world.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        By training sophisticated large language models on historical astrological, numerological, and palmistry datasets, we've created an interface that speaks the language of the cosmos fluently.
+                    </p>
+</div>
+<div class="relative fade-in-up h-[400px] rounded-2xl overflow-hidden glass-panel flex items-center justify-center group hover:scale-[1.02] active:scale-[0.98] transition-all duration-500" style="transition-delay: 200ms;">
+<!-- AI Pulse Element -->
+<div class="absolute w-32 h-32 rounded-full border-2 border-primary/30 animate-ping group-hover:border-primary/50 transition-colors duration-300"></div>
+<div class="absolute w-24 h-24 rounded-full border-2 border-primary/50 animate-pulse group-hover:border-primary/70 transition-colors duration-300"></div>
+<div class="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-inverse-primary shadow-[0_0_40px_rgba(192,193,255,0.6)] flex items-center justify-center relative z-10 group-hover:shadow-[0_0_60px_rgba(192,193,255,0.8)] group-hover:scale-110 transition-all duration-500 animate-float">
+<span class="material-symbols-outlined text-on-primary text-3xl">psychology</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-12 border-t border-white/5 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto fade-in-up">
+<div class="mb-8 lg:mb-0">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Vash.AI Logo" class="h-8 w-8 object-contain animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pew8CJ46xQE85eLkkKW0MhS5p0W2qsyNd5XzZjpFnbBU1J42l1r-6waN9FVZ5BW4ck3vnfiHZx-4FzGdGQ5b3t-YAEl7Gz0O2T0anDxOLRdejx1XUw5CIHnT6bopXH9B2I9ZDqJKTrYQdlagBNgGk_GlBbM-yt9ha5UUWXaDh4gQUnCTiglcWSLIJMwXmDdK4yQXHeBhi8A71ae0HCLCp3wVn4pC-Ss5sALlYg98ZBVizfpR1iPDQbVZb_SgZVC3FO41tF_kLH0"/>
+<span class="font-display text-headline-md text-primary">Vash.AI</span>
+</div>
+<p class="font-body-md text-body-md text-tertiary mb-6 max-w-xs">© 2024 Vash.AI. Spiritual Intelligence for the Modern Era.</p>
+<div class="flex space-x-4">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100 hover:scale-110 active:scale-95" href="#">
+<span class="material-symbols-outlined">language</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100 hover:scale-110 active:scale-95" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface mb-4 font-medium">Links</h4>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-all duration-300 opacity-80 hover:opacity-100 hover:translate-x-1 inline-block active:scale-95" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-all duration-300 opacity-80 hover:opacity-100 hover:translate-x-1 inline-block active:scale-95" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-all duration-300 opacity-80 hover:opacity-100 hover:translate-x-1 inline-block active:scale-95" href="#">Ethical AI</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-all duration-300 opacity-80 hover:opacity-100 hover:translate-x-1 inline-block active:scale-95" href="#">Spiritual Lineage</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-tertiary transition-all duration-300 opacity-80 hover:opacity-100 hover:translate-x-1 inline-block active:scale-95" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2 flex flex-col justify-end items-start lg:items-end mt-8 lg:mt-0">
+<!-- Decorative footer element -->
+<div class="w-full max-w-md h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent rounded-full mb-4"></div>
+</div>
+</div>
+</footer>
+<script src="app.js"></script>
+</body></html>
